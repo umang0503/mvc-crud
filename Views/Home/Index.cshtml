@@ -1,0 +1,44 @@
+﻿@using TestApp.Models
+@model IEnumerable<TicketDetail>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+<div>
+
+    <div style="text-align:center; margin-top:50px;">
+        <P>Crud Operations</P>
+        <div style="margin-top:50px;">
+            <a asp-controller="Home" asp-action="Create">Add Ticket</a>
+        </div>
+        <div>
+            <table border="1" style="margin:auto; margin-top:20px;">
+                <tr>
+                    <th>Id</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.Description</td>
+                        <td>@item.Status</td>
+                        <td>@item.CreatedAt</td>
+                        <td>
+                            <a asp-controller="Home" asp-action="GetTicket" asp-route-id="@item.Id">Edit</a> |
+                            <form asp-controller="Home" asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+    </div>
+</div>

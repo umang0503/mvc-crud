@@ -1,0 +1,26 @@
+@using TestApp.Models
+@model TicketDetail
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<div>
+    <h2>Update Ticket</h2>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <label for="Title">Title</label>
+            <input id="Title" name="Title" value="@Model.Title" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="Description">Description</label>
+            <input id="Description" value="@Model.Description" name="Description" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="Status">Status</label>
+            <input id="Status" value="@Model.Status" name="Status" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
